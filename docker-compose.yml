@@ -1,0 +1,18 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: dev_postgres
+    environment:
+      POSTGRES_USER: devuser       # usuário do banco
+      POSTGRES_PASSWORD: devpass   # senha do banco
+      POSTGRES_DB: devdb           # nome do banco
+    ports:
+      - "5432:5432"                # expõe para a máquina local
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: always
+
+volumes:
+  pgdata:
